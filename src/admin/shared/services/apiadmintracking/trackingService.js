@@ -1,0 +1,28 @@
+import { gettoken } from "../../../../shared/services/Token/token";
+import apiendpoint from "../../../../shared/services/apiendpoint/apiendpoint";
+import axios from 'axios';
+
+
+export const getalltrackingsessions = async (params) => {
+  var res = await axios.get(`${apiendpoint()}/tracking/apigettrackingsessions`, {
+    params: params,
+    headers: { "Authorization": `Bearer ${gettoken()}` },
+  });
+  return res.data;
+};
+
+export const getsessionpoints = async (params) => {
+  var res = await axios.get(`${apiendpoint()}/tracking/apigetsessionpoints`, {
+    params: params,
+    headers: { "Authorization": `Bearer ${gettoken()}` },
+  });
+  return res.data;
+};
+
+export const getvisitmarkers = async ({ employeeId, date }) => {
+  const res = await axios.get(`${apiendpoint()}/dealervisits/apigetvisitmarkers`, {
+    params: { employeeId, selectedDate: date },
+    headers: { "Authorization": `Bearer ${gettoken()}` },
+  });
+  return res.data; // { success, date, markers, totallength }
+};
